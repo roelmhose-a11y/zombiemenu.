@@ -13,8 +13,9 @@ jobs:
         with:
           gradle-version: 9.2.1
       - run: gradle build
-        working-directory: zombiemenu-1.21.10-source
+        working-directory: .github/workflows/zombiemenu-1.21.10-source
       - uses: actions/upload-artifact@v4
         with:
           name: zombiemenu
-          path: zombiemenu-1.21.10-source/build/libs/*.jar
+          path: .github/workflows/zombiemenu-1.21.10-source/build/libs/*.jar
+          include-hidden-files: true
