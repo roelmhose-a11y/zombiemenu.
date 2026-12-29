@@ -112,7 +112,11 @@ public class ZombiePauseScreen extends Screen {
         switch (i) {
             case 0 -> onClose();
             case 1 -> minecraft.setScreen(new OptionsScreen(this, minecraft.options));
-            case 2 -> PauseScreen.disconnectFromWorld(minecraft, ClientLevel.DEFAULT_QUIT_MESSAGE);
+            case 2 -> {
+                if (minecraft.level != null) minecraft.level.disconnect(ClientLevel.DEFAULT_QUIT_MESSAGE);
+                minecraft.disconnectWithProgressScreen();
+                minecraft.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
+            }
             case 3 -> minecraft.stop();
         }
     }
