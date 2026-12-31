@@ -1,0 +1,4 @@
+{"schemaVersion":1,"id":"zombiemenu","version":"1.0.0","name":"Zombie Apocalypse Menu","environment":"client",
+"entrypoints":{"client":["com.zombie.menu.ZombieMenuClient"]},
+"mixins":[{"config":"zombiemenu.client.mixins.json","environment":"client"}],
+"depends":{"fabricloader":">=0.18.0","minecraft":"1.21.10","java":">=21","fabric-api":"*"}}
